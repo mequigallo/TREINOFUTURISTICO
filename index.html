@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>LYON • Dieta & Treino</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#0b0b14">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Dieta & Treino">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { theme: { extend: { colors: { base:'#0b0b14', card:'#101726', brand:'#00E0FF', acc:'#7C4DFF' } } } }</script>
+  <style>
+    body{ background: radial-gradient(120% 100% at 50% 0%, #0b0b14 0%, #080910 60%, #05060a 100%); color:#E6E8EF }
+    .glass{ background: #0e1423cc; backdrop-filter: blur(6px) saturate(1.2); border:1px solid #1C2233 }
+    .btn{ border-radius: 12px; padding: 10px 16px; font-weight: 700; background: linear-gradient(90deg,#00E0FF,#7C4DFF); }
+    .btn-ghost{ border-radius: 12px; padding: 10px 16px; font-weight: 700; border:1px solid #334155; background:#0c1221 }
+    .input{ width:100%; border-radius: 12px; border:1px solid #334155; background:#0c1221; padding:12px; outline:none }
+    .input:focus{ box-shadow: 0 0 0 2px #00E0FF55 }
+    .badge{ font-size:12px; border-radius: 999px; padding:2px 8px; border:1px solid #334155; background:#0c1221 }
+    .hide{ display:none !important }
+    pre{ white-space: pre-wrap }
+  </style>
+</head>
+<body class="min-h-screen">
+<main class="mx-auto max-w-5xl p-4 md:p-8">
+  <section id="auth" class="glass rounded-2xl p-6 md:p-10 mt-8">
+    <div class="flex items-center gap-3 mb-4">
+      <div class="h-10 w-10 rounded-xl" style="background:linear-gradient(135deg,#00E0FF,#7C4DFF)"></div>
+      <h1 class="text-2xl md:text-3xl font-extrabold">Dieta & Treino • IA</h1>
+      <span class="badge ml-auto">PWA</span>
+    </div>
+    <p class="text-slate-300 mb-6">Crie sua conta ou faça login. (Funciona em modo <b>Demo</b> sem cadastro.)</p>
+    <div class="grid md:grid-cols-2 gap-6">
+      <div>
+        <h3 class="font-bold mb-2">Entrar</h3>
+        <input id="email" class="input mb-2" type="email" placeholder="Seu e-mail" />
+        <input id="pass" class="input mb-3" type="password" placeholder="Senha" />
+        <div class="flex gap-2">
+          <button id="login" class="btn">Entrar</button>
+          <button id="demo" class="btn-ghost">Entrar no Demo</button>
+        </div>
+      </div>
+      <div>
+        <h3 class="font-bold mb-2">Criar conta</h3>
+        <input id="emailUp" class="input mb-2" type="email" placeholder="Seu e-mail" />
+        <input id="passUp" class="input mb-3" type="password" placeholder="Senha" />
+        <button id="signup" class="btn">Criar conta</button>
+      </div>
+    </div>
+  </section>
+  <section id="onboard" class="glass rounded-2xl p-6 md:p-10 mt-8 hide">
+    <h2 class="text-xl font-extrabold mb-4">Seu perfil</h2>
+    <div class="grid md:grid-cols-3 gap-4">
+      <input id="nome" class="input" placeholder="Nome completo" />
+      <input id="altura" class="input" placeholder="Altura (cm)" type="number" />
+      <input id="peso" class="input" placeholder="Peso (kg)" type="number" />
+      <select id="dietaPref" class="input"><option>Come de tudo</option><option>Vegetariano</option><option>Vegano</option></select>
+      <select id="objetivo" class="input"><option>Saúde geral</option><option>Correr</option><option>Perder peso</option><option>Ganhar massa</option><option>Hipertrofia</option><option>Resistência</option></select>
+      <select id="experiencia" class="input"><option>Iniciante</option><option>Intermediário</option><option>Avançado</option></select>
+    </div>
+    <div class="mt-4 flex gap-2">
+      <button id="saveProfile" class="btn">Salvar perfil</button>
+      <button id="logout1" class="btn-ghost">Sair</button>
+    </div>
+  </section>
+  <section id="app" class="glass rounded-2xl p-6 md:p-10 mt-8 hide">
+    <div class="flex items-center gap-3 mb-6">
+      <h2 class="text-xl md:text-2xl font-extrabold">Painel</h2>
+      <span id="hello" class="text-slate-300"></span>
+      <div class="ml-auto flex gap-2">
+        <button id="editProfile" class="btn-ghost">Editar Perfil</button>
+        <button id="logout2" class="btn-ghost">Sair</button>
+      </div>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="glass rounded-2xl p-4">
+        <h3 class="font-bold mb-2">Criar Dieta (IA)</h3>
+        <textarea id="obsDieta" class="input" style="height:96px" placeholder="Restrições, horários..."></textarea>
+        <div class="mt-2 flex gap-2">
+          <button id="genDieta" class="btn">Gerar Dieta</button>
+          <button id="shareDieta" class="btn-ghost">Compartilhar</button>
+        </div>
+        <pre id="dietaOut" class="mt-3 text-sm text-slate-200"></pre>
+      </div>
+      <div class="glass rounded-2xl p-4">
+        <h3 class="font-bold mb-2">Gerar Treino (IA)</h3>
+        <select id="split" class="input mb-2"><option>Full body</option><option>AB</option><option>ABC</option><option>ABCD</option></select>
+        <textarea id="obsTreino" class="input" style="height:96px" placeholder="Foco, lesões, equipamentos..."></textarea>
+        <div class="mt-2 flex gap-2">
+          <button id="genTreino" class="btn">Gerar Treino</button>
+          <button id="shareTreino" class="btn-ghost">Compartilhar</button>
+        </div>
+        <pre id="treinoOut" class="mt-3 text-sm text-slate-200"></pre>
+      </div>
+      <div class="glass rounded-2xl p-4">
+        <h3 class="font-bold mb-2">Treino do Dia</h3>
+        <div class="text-sm text-slate-300">Tempo: <span id="timer">00:00</span> • Descanso: <span id="rest">—</span></div>
+        <div class="mt-3 flex gap-2">
+          <button id="startTrain" class="btn">Iniciar</button>
+          <button id="finishSet" class="btn-ghost">Terminei um aparelho</button>
+          <button id="stopTrain" class="btn-ghost">Finalizar</button>
+        </div>
+        <ul id="trainLog" class="mt-3 text-sm text-slate-300 list-disc pl-5"></ul>
+      </div>
+    </div>
+    <div class="glass rounded-2xl p-4 mt-6">
+      <div class="flex items-center gap-3">
+        <h3 class="font-bold">Histórico & Calendário</h3>
+        <span class="badge">Evolução</span>
+        <button id="exportCSV" class="btn-ghost ml-auto">Exportar CSV</button>
+        <button id="whatsReminder" class="btn-ghost">Enviar lembrete no WhatsApp</button>
+        <a class="btn" href="https://wa.me/5522991053351?text=Olá%20personal!%20Vim%20do%20app%20Dieta%20%26%20Treino." target="_blank">Falar com Personal</a>
+      </div>
+      <div id="calendar" class="grid grid-cols-7 gap-2 mt-3 text-center"></div>
+    </div>
+    <div class="glass rounded-2xl p-4 mt-6">
+      <h3 class="font-bold mb-2">Chat com o \"Personal\" (IA)</h3>
+      <div class="flex gap-2">
+        <input id="chatIn" class="input" style="flex:1" placeholder="Pergunte sobre treino, dieta, ajustes..." />
+        <button id="chatSend" class="btn">Enviar</button>
+      </div>
+      <div id="chatLog" class="mt-3 space-y-2 text-sm"></div>
+      <p class="text-xs text-slate-400 mt-2">Com proxy (Cloudflare Worker), usa IA real. Sem proxy, respostas de exemplo (demo).</p>
+    </div>
+  </section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
